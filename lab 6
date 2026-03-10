@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>JS Demo Page</title>
+
+  <!-- Materialize styling for the table -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+</head>
+
+<body>
+
+<nav>
+  <div class="nav-wrapper teal" style="padding-left:10px;">
+    <a href="#" class="brand-logo">JavaScript Demo</a>
+  </div>
+</nav>
+
+<main class="row" style="padding:40px">
+
+<h4>Popup Examples</h4>
+
+<button onclick="helloAlert()">Alert Example</button>
+<button onclick="confirmExample()">Confirm Example</button>
+<button onclick="askName()">Prompt Example</button>
+
+<br><br>
+
+<h4>Button Event Demo</h4>
+
+<input id="actionBtn" type="button" onclick="clickAlert()" value="Press Me"/>
+
+<br><br>
+
+<h4>DOM Update Example</h4>
+
+<div id="display"></div>
+
+<br><br>
+
+<h4>Table Rendering Demo</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Website</th>
+    </tr>
+  </thead>
+
+  <tbody id="result">
+  </tbody>
+
+</table>
+
+</main>
+
+<script>
+
+/* ======================
+TASK 1 – ALERT / CONFIRM / PROMPT
+====================== */
+
+function helloAlert(){
+  alert("Hello there!");
+}
+
+function confirmExample(){
+  let answer = confirm("Do you want to continue?");
+  if(answer){
+    alert("You clicked OK");
+  }else{
+    alert("You cancelled");
+  }
+}
+
+function askName(){
+  let userName = prompt("Enter your name:");
+  alert(`You typed: ${userName}`);
+}
+
+/* ======================
+TASK 3 – NAVIGATOR + WINDOW DATA
+====================== */
+
+console.log("Cookies enabled:", navigator.cookieEnabled);
+console.log("Online status:", navigator.onLine);
+console.log("Browser version:", navigator.appVersion);
+console.log("User agent:", navigator.userAgent);
+console.log("Platform:", navigator.platform);
+
+console.log("Full URL:", window.location.href);
+console.log("Protocol:", window.location.protocol);
+console.log("Host name:", window.location.hostname);
+
+function goToSite(url){
+  window.location.assign(url);
+}
+
+window.onload = function(){
+  console.log("The page finished loading");
+
+  // TASK 4 DOM update
+  const display = document.querySelector('#display');
+  display.innerHTML = "<h2>Example Span</h2>";
+  display.style.color = "blue";
+};
+
+/* ======================
+TASK 5 – BUTTON EVENTS
+====================== */
+
+function clickAlert(){
+  alert("Button clicked!");
+}
+
+function extraFunction(){
+  console.log("extraFunction executed");
+}
+
+function logEvent(event){
+  console.log("Event:", event.type);
+}
+
+let actionBtn = document.querySelector("#actionBtn");
+
+actionBtn.addEventListener("click", extraFunction);
+actionBtn.addEventListener("mouseover", logEvent);
+actionBtn.addEventListener("mouseout", logEvent);
+
+/* ======================
+TASK 5 – OBJECT COPY DEMO
+====================== */
+
+let student = {
+  name: "Kevin",
+  age: 20
+};
+
+let studentCopy = student;
+
+studentCopy.name = "Michael";
+
+console.log(student.name); // Michael
+
+let studentClone = {};
+Object.assign(studentClone, student);
+
+studentClone.name = "Jordan";
+
+console.log(student.name, studentClone.name); // Michael Jordan
+
+/* ======================
+TASK 6 – TABLE RENDER FUNCTION
+====================== */
+
+function renderTable(data){
+
+  let result = document.querySelector("#result");
+
+  let html = "";
+
+  for(let item of data){
+
+    html += `
+      <tr>
+        <td>${item.id}</td>
+        <td>${item.name}</td>
+        <td>${item.type}</td>
+        <td>${item.website}</td>
+      </tr>
+    `;
+  }
+
+  result.innerHTML = html;
+}
+
+/* Test data */
+
+renderTable([
+  {
+    id:1,
+    name:"Island Cafe",
+    type:"Restaurant",
+    website:"https://islandcafe.com"
+  },
+  {
+    id:2,
+    name:"Tech Lab",
+    type:"Software",
+    website:"https://techlab.com"
+  }
+]);
+
+</script>
+
+</body>
+</html>
